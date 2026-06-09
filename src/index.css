@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-cyber-teal: #ffffff;
+  --color-cyber-cyan: #e4e4e7;
+  --color-cyber-purple: #27272a;
+}
+
+/* Base resets & custom scrollbars */
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #030303;
+  color: #f4f4f5;
+  overflow-x: hidden;
+}
+
+/* Customized thin dark scrollbar with white accents on hover */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060606;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f23;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Standardized focus styles */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Printing logic: Hides background 3D, sidebar, and maps, formatting the CV into a standard elegant printable white sheet */
+@media print {
+  /* Hide any interactive web panels, 3D backgrounds, action controls, and downloads */
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+    overflow: visible !important;
+  }
+
+  #three-canvas-container,
+  nav,
+  button,
+  .no-print,
+  #gamedev-console,
+  .tab-buttons,
+  .download-center-interactive {
+    display: none !important;
+  }
+
+  /* Structural adjustment for printing */
+  .print-cv-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* Force standard color values and typography for print readability */
+  .text-cyber-teal, 
+  .text-cyber-cyan {
+    color: #0f766e !important; /* Elegant dark teal */
+  }
+
+  .text-zinc-400, 
+  .text-zinc-500,
+  .text-zinc-600 {
+    color: #4b5563 !important;
+  }
+
+  .border-zinc-800 {
+    border-color: #e5e7eb !important;
+  }
+
+  .bg-zinc-900,
+  .bg-zinc-950,
+  .bg-zinc-900\/50,
+  .bg-black\/40 {
+    background: transparent !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+  }
+
+  /* Show a solid print-specific heading layout if needed */
+  h1, h2, h3, h4 {
+    color: #000000 !important;
+    font-family: serif !important; /* Classical serif look for PDF */
+  }
+
+  p, li {
+    color: #1f2937 !important;
+  }
+}
+
+/* Custom terminal prompt styling animation */
+@keyframes pulse-prompt {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: pulse-prompt 1s infinite;
+}
